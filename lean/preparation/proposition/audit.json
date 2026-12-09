@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The printed conjecture specifies no lower bound on n. The positivity predicate holds vacuously for the empty set and applies to the single value for a singleton.",
+      "clause": "positive-integer-sets",
+      "conclusion": "For each set admitted by this predicate, the conclusion is the equality characterization evaluated at that set's cardinality.",
+      "definitions": "A Finset of natural numbers is unordered with distinct elements, and its card counts those elements once each.",
+      "dependencies": "Mathlib Finset membership, natural order and Finset.card provide the domain and the bound variable n.",
+      "hypotheses": "The predicate ∀ a ∈ A, 0 < a excludes zero and gives exactly the positive-integer domain specified on p. 2.",
+      "nonvacuity": "The set {1, 2} has two distinct positive integer members and satisfies every domain hypothesis of this clause.",
+      "quantifiers": "The opening sentence of Conjecture 1 on p. 2 ranges over each set of n positive integers. Taking n to be A.card gives the same universal range.",
+      "scope_and_credit": "Kevin O’Bryant supplies this domain in Conjecture 1 of the fixed preprint. The separately stated Conjecture 2 has its own n ≥ 2 condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both pointwise sets are empty for A empty. At A = {a} the pointwise sets are {2a} and {a²}, each of size one.",
+      "clause": "sumset-and-product-set",
+      "conclusion": "The left side multiplies the number of distinct sums by the square of the number of distinct products, matching the display on p. 2.",
+      "definitions": "Pointwise Finset addition and multiplication form the images of the pair operations, and Finset.card counts distinct sums and products.",
+      "dependencies": "Mathlib.Algebra.Group.Pointwise.Finset.Basic supplies the pointwise finite-set operations opened by Pointwise.",
+      "hypotheses": "The operations are on natural numbers and act on the same finite set of positive integers used throughout Conjecture 1.",
+      "nonvacuity": "For {1, 2}, the sumset is {2, 3, 4} and the product set is {1, 2, 4}, so the left side evaluates to 27.",
+      "quantifiers": "Both constructions range over all pairs x,y of elements of A, including the diagonal x = y as in the definitions on p. 1.",
+      "scope_and_credit": "The definitions come from the abstract and Introduction on p. 1 of O’Bryant's paper. The product of their cardinalities with exponent two comes from Conjecture 1. Theorem 5 on p. 19 independently records the two-element cardinality pair (3, 3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both sides of the equality are zero. Any positive singleton has left side one and right side nine under the printed formula.",
+      "clause": "displayed-equality-and-iff",
+      "conclusion": "The Lean equality retains the plus sign inside (2n+1)² in the fixed PDF. The biconditional expresses the words 'with equality if an only if A is a geometric progression.'",
+      "definitions": "The product of consecutive natural numbers n and n+1 is even, so natural division by two gives exactly the printed fraction.",
+      "dependencies": "Natural multiplication, exponentiation and exact division suffice for the printed arithmetic. Lean Iff packages the two implications.",
+      "hypotheses": "The positivity predicate on A is the sole external hypothesis. The equivalence applies directly to the two sides of the printed expression.",
+      "nonvacuity": "At n = 2 the geometric progression {1, 2} gives 27 and 75 on the two sides. The two-term case tests the printed equation and the progression predicate together.",
+      "quantifiers": "Both implications of the equivalence are asserted for every A in the p. 2 domain, with n bound to the size of that A.",
+      "scope_and_credit": "The p. 2 line after the display is O’Bryant's equality clause. The quantitative lower bound is the companion target L4H-20261209-061339-157C-OBryantSumTimesSquaredProductLowerBound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Footnote 3 uses the first two terms. The frozen manuscript specifies the short-set convention explicitly. The empty range has no terms, and a singleton is represented by its unique member and any r > 1.",
+      "clause": "geometric-progression",
+      "conclusion": "Injectivity of the natural-to-rational cast and equality of the two finite images identify exactly the terms of the progression with A. For n ≥ 2 the first two terms recover a and r.",
+      "definitions": "Footnote 3 on p. 9 defines a_i = a_1(a_2/a_1)^(i−1) for an increasingly ordered set. The right image uses the same formula with a zero-based exponent.",
+      "dependencies": "Mathlib rationals represent the ratio exactly. Finset.image, Finset.range and the natural-to-rational inclusion express the comparison of term sets.",
+      "hypotheses": "For at least two positive integer terms the ratio a_2/a_1 is rational and greater than one. In the reverse direction a > 0 and r > 1 ensure that ar^i increases strictly.",
+      "nonvacuity": "Choosing a = 1 and r = 2 gives the two rational terms 1 and 2 for A = {1, 2}, with the ratio already determined by those terms.",
+      "quantifiers": "The first term and ratio are existentially quantified. Finset.range A.card enumerates precisely the exponents 0 through n−1.",
+      "scope_and_credit": "O’Bryant's p. 9 footnote defines the increasing progression in p. 2. The manuscript supplies the empty and singleton conventions, and the disproof uses the unambiguous two-term case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8097a12ccf0abadda9fcb1c19365950a06d65a8fdac7c3709fd4352d94317cae",
+  "repository": "lean4human/L4H-20261209-061856-3B7D-OBryantSumProductGeometricProgressionEquality",
+  "reviewer_operation": "site-review-J4JOlN0xAi_475-9CugM2PsKyU8vw6Od9emVv7r7PjY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF identifies Kevin O’Bryant and arXiv:2411.08139v2. The Introduction on p. 1 defines A+A and AA. Conjecture 1 on p. 2 gives the domain of n positive integers and a display whose right side contains (2n+1)², followed by the geometric-progression equality clause. The frozen target covers that entire biconditional for every such A. It binds n to the finite-set cardinality and computes n(n+1)/2 exactly by parity. Footnote 3 on p. 9 gives the increasing-order formula, equivalent for n ≥ 2 to the finite image of a rational geometric progression. The frozen text states its convention for lengths zero and one. The paper's separate displayed lower bound has its own target. Theorem 5 on p. 19 gives SPP(2) = {(3, 3)}. With the two-term progression {1, 2}, this yields a separate arithmetic disproof of the literal equality clause.",
+  "source_digest": "09147350b2a78d1192272e0687790b8ab63bdae161989d95bb5ed93bb3d0f3b3",
+  "target_id": "proposition"
+}

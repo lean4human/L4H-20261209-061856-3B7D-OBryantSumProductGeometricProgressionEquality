@@ -24,6 +24,30 @@
           "value": "此等价关系考察猜想中和集与积集基数的乘积式能否通过取等来刻画等比数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The p. 9 definition references a first and second term. For shorter inputs the manuscript gives the empty progression at n = 0 and singleton progressions at n = 1. The refutation uses two terms.",
+        "correspondence": {
+          "conclusion": "The displayed equality |A+A||AA|² = (n(n+1)/2)(2n+1)² holds if and only if A is a geometric progression.",
+          "correspondence": "Pointwise finite-set operations give the sets in the paper. Parity of n(n+1) makes natural division exact. An increasing positive integer progression of length at least two has rational ratio a_2/a_1 > 1. Conversely the ordered rational powers whose image equals A recover that progression.",
+          "definitions": "Page 1 defines the sumset and product set as all pairwise sums and products. Footnote 3 on p. 9 defines an increasing geometric progression by a_i = a_1(a_2/a_1)^(i−1).",
+          "hypotheses": "For every finite set A of positive integers, n is the cardinality of A. Conjecture 1 places no further explicit lower bound on n.",
+          "reviewer": "site-review-J4JOlN0xAi_475-9CugM2PsKyU8vw6Od9emVv7r7PjY",
+          "scope": "The target covers the complete equality clause as printed in the fixed version. The separate quantitative lower-bound target asserts the displayed inequality.",
+          "source_statement": "Kevin O’Bryant, Visualizing the Sum-Product Conjecture, arXiv:2411.08139v2, p. 2, Conjecture 1 and the equality clause immediately following its display."
+        },
+        "dependencies": "The target imports Mathlib finset pointwise arithmetic and rational definitions. The checked disproof imports only Target.",
+        "domains": "The input is a finite subset of the natural numbers with strictly positive members. Cardinalities and exponents are natural numbers and the common ratio is a positive rational greater than one.",
+        "evidence": {
+          "audit_sha256": "b7c57c957c08c3680b15a933376b561f7445f97e5116933c3b46cba1f1204440",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8097a12ccf0abadda9fcb1c19365950a06d65a8fdac7c3709fd4352d94317cae"
+        },
+        "nonvacuity": "A = {1, 2} is a positive integer geometric progression with first term one and ratio two. Both pointwise sets have size three. The left side is 27 and the printed right side is 75.",
+        "preparer": "site-publication-7d1cdb1f032783e29c9fb48c4ebe8ba2d315d310",
+        "reviewer": "site-review-J4JOlN0xAi_475-9CugM2PsKyU8vw6Od9emVv7r7PjY",
+        "source_sha256": "09147350b2a78d1192272e0687790b8ab63bdae161989d95bb5ed93bb3d0f3b3",
+        "target_digest": "ca7837a2e0d0327e160c8e2441df566d42b3fd52c0471e4609539689443b1326"
+      },
       "source": {
         "authors": [
           "Kevin O’Bryant"
@@ -34,7 +58,7 @@
         "revision": "7d1cdb1f032783e29c9fb48c4ebe8ba2d315d310",
         "sha256": "09147350b2a78d1192272e0687790b8ab63bdae161989d95bb5ed93bb3d0f3b3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ca7837a2e0d0327e160c8e2441df566d42b3fd52c0471e4609539689443b1326"
     }
   }
