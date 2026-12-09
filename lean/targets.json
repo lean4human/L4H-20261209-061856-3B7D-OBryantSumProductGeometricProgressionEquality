@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-061856-3B7D-OBryantSumProductGeometricProgressionEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite set $A$ of positive integers, write $n=|A|$. Does the following equivalence from Conjecture 1 hold?\n\n$$|A+A|\\,|AA|^2=\\frac{n(n+1)}{2}(2n+1)^2\\quad\\Longleftrightarrow\\quad A\\text{ is a geometric progression}.$$",
+          "title": "Equality in O’Bryant’s sum–product Conjecture 1",
+          "value": "The equivalence asks whether the displayed sum–product expression singles out geometric progressions through its equality cases."
+        },
+        "zh": {
+          "statement": "对任意正整数有限集 $A$，记 $n=|A|$。猜想 1 的下述等价关系是否成立？\n\n$$|A+A|\\,|AA|^2=\\frac{n(n+1)}{2}(2n+1)^2\\quad\\Longleftrightarrow\\quad A\\text{ 是等比数列的项集}。$$",
+          "title": "O’Bryant 和积猜想 1 的取等条件",
+          "value": "此等价关系考察猜想中和集与积集基数的乘积式能否通过取等来刻画等比数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kevin O’Bryant"
+        ],
+        "locator": "arXiv:2411.08139v2, p. 2, Conjecture 1, the equality clause immediately below the displayed inequality.",
+        "path": "README.md",
+        "prior_credit": "Kevin O’Bryant posed the equality characterization in Conjecture 1. Footnote 3 on p. 9 describes a geometric progression in increasing order.",
+        "revision": "7d1cdb1f032783e29c9fb48c4ebe8ba2d315d310",
+        "sha256": "09147350b2a78d1192272e0687790b8ab63bdae161989d95bb5ed93bb3d0f3b3"
+      },
+      "state": "preparing",
+      "target_digest": "ca7837a2e0d0327e160c8e2441df566d42b3fd52c0471e4609539689443b1326"
+    }
+  }
 }
